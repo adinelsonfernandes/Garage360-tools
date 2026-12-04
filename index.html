@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Garage360 Tools - Diluição</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#111315;
+  color:#fff;
+  padding:24px 16px;
+}
+.container{max-width:480px;margin:auto}
+header{text-align:center;margin-bottom:28px}
+h1{margin:0;color:#e6383e;font-size:29px}
+header p{color:#aaa;font-size:14px}
+.card{
+  background:#202326;
+  padding:22px;
+  border-radius:15px;
+  border:1px solid #383c40;
+}
+h2{font-size:19px;margin-top:0}
+label{display:block;margin:18px 0 8px;color:#ddd}
+input{
+  width:100%;padding:14px;
+  border-radius:8px;border:1px solid #555;
+  background:#111315;color:white;
+  font-size:17px;
+}
+button{
+  width:100%;padding:15px;margin-top:23px;
+  border:0;border-radius:8px;
+  background:#ce2a31;color:white;
+  font-size:17px;font-weight:bold;
+}
+.result{
+  margin-top:22px;padding:18px;
+  background:#151819;border-radius:10px;
+  display:none;
+}
+.item{padding:12px 0;border-bottom:1px solid #444}
+.value{font-size:25px;color:#ff555b;font-weight:bold}
+small{color:#aaa}
+footer{text-align:center;color:#777;margin-top:25px;font-size:12px}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>GARAGE360°</h1>
+<p>ESTÉTICA AUTOMOTIVA | TOOLS</p>
+</header>
+
+<div class="card">
+<h2>Calculadora de Diluição</h2>
+<p style="color:#aaa;font-size:14px">
+Calcule a quantidade de produto e água para sua mistura.
+</p>
+
+<label for="ratio">Diluição (1:X)</label>
+<input id="ratio" type="number" min="1" value="10" placeholder="Ex: 10">
+
+<label for="volume">Volume final desejado (ml)</label>
+<input id="volume" type="number" min="1" value="1000" placeholder="Ex: 1000">
+
+<button onclick="calcular()">CALCULAR DILUIÇÃO</button>
+
+<div class="result" id="result">
+<h2>Resultado da mistura</h2>
+<div class="item">
+<small>Produto concentrado</small>
+<div class="value" id="produto"></div>
+</div>
+<div class="item">
+<small>Água</small>
+<div class="value" id="agua"></div>
+</div>
+<div style="margin-top:15px">
+<small>Volume total</small>
+<div class="value" id="total"></div>
+</div>
+</div>
+</div>
+
+<footer>
+Garage360° Tools © 2026<br>
+Ferramentas gratuitas para profissionais de estética automotiva.
+</footer>
+</div>
+
+<script>
+function calcular(){
+ const ratio = Number(document.getElementById("ratio").value);
+ const volume = Number(document.getElementById("volume").value);
+
+ if(!Number.isFinite(ratio) || !Number.isFinite(volume) ||
+ ratio < 1 || volume <= 0){
+   alert("Informe valores válidos.");
+   return;
+ }
+
+ const produto = volume/(ratio+1);
+ const agua = volume*ratio/(ratio+1);
+
+ document.getElementById("produto").textContent =
+ produto.toFixed(1)+" ml";
+ document.getElementById("agua").textContent =
+ agua.toFixed(1)+" ml";
+ document.getElementById("total").textContent =
+ volume.toLocaleString("pt-BR")+" ml";
+
+ document.getElementById("result").style.display="block";
+}
+</script>
+</body>
+</html>
